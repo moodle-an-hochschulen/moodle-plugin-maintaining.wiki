@@ -166,26 +166,8 @@ The Git tag is used to publish the new release on moodle.org easily in the next 
 
 # Releasing the new plugin release on moodle.org
 
-* Go to the plugin repository page
-    * Go to https://moodle.org/plugins and login with your moodle.org credentials
-    * Go to the plugin overview page of the plugin which you just have upgraded, for example https://moodle.org/plugins/local_staticpage
-    * Click on the `Developer zone` tab. If you do not see this tab, you do not have permissions to maintain the plugin yet. Please get in touch with the existing plugin maintainers first.
-    * Click on the `Add a new version` button
-
-* Fill the new version form
-    * Pick the Github tag which you have just created from the dropdown and click the `Release` button
-    * Wait until a .zip file has been added automatically to the filepicker
-    * Click the `Continue` button
-
-* Verify the new plugin version
-    * On the following page, verify all entries thorougly.
-    * Remember that, as soon as you have published the new plugin version, you cannot fully unpublish the new version anymore. You can just hide it.
-    * Click the `Add a new version` button
+* Releasing a new version is documented [on a separate wiki page](https://github.com/moodleuulm/moodle-plugin-maintaining/wiki/Releasing-a-new-plugin-version-in-the-Moodle-plugins-repository)
 
 # Aftermath
 
-* If you have introduced any new strings to the plugin's language pack or have changed any existing strings, you should now update / translate them to german in [AMOS](https://lang.moodle.org/). Explaining the usage of AMOS is out of scope of this tutorial. 
-
 * Close the Github issue for the upgrading job, referencing the new published version.
-
-* Deploy and use the new plugin version whereever you are running the plugin.
