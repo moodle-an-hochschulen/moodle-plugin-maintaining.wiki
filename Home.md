@@ -2,3 +2,4 @@
 
 * [Principles and approaches for building our Moodle plugins](https://github.com/moodleuulm/moodle-plugin-maintaining/wiki/Principles-and-approaches-for-building-our-Moodle-plugins)
 * [Preparing a new plugin version for a new Moodle major version](https://github.com/moodleuulm/moodle-plugin-maintaining/wiki/Preparing-a-new-plugin-major-version-for-a-new-Moodle-major-version)
+* [Releasing a new plugin version in the Moodle plugins repository](https://github.com/moodleuulm/moodle-plugin-maintaining/wiki/Releasing-a-new-plugin-version-in-the-Moodle-plugins-repository)
