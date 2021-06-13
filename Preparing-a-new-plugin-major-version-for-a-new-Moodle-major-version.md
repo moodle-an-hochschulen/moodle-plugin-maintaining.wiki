@@ -55,7 +55,11 @@ git checkout issue-42-upgrade-to-311
       -        moodle-branch: ['MOODLE_310_STABLE']
       +        moodle-branch: ['MOODLE_311_STABLE']
       ```
-
+    * Remove PHP 7.2 version:
+      ```
+      -        php: ['7.2', '7.3', '7.4']
+      +        php: ['7.3', '7.4']
+      ```
 * Modify `README.md`
     * Upgrade the required version:
       ```
@@ -88,7 +92,7 @@ git checkout issue-42-upgrade-to-311
 
 * Commit these changes.
 ```
-git commit -a -m 'Prepare compatibility for Moodle 3.11'
+git commit -a -m 'Prepare compatibility for Moodle 3.11.'
 ```
 
 * Handle all necessary tasks which have been identified in the previous section to be handled _during_ the major upgrade.
@@ -109,7 +113,7 @@ git commit -a -m 'Prepare compatibility for Moodle 3.11'
     * Update the heading for the release:
       ```
       -### Unreleased
-      -### Release v3.11-r1
+      -### v3.11-r1
       ```
 
 * Commit these changes
