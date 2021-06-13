@@ -113,7 +113,7 @@ git commit -a -m 'Prepare compatibility for Moodle 3.11.'
     * Update the heading for the release:
       ```
       -### Unreleased
-      -### v3.11-r1
+      +### v3.11-r1
       ```
 
 * Commit these changes
