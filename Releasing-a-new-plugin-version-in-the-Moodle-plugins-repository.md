@@ -13,6 +13,7 @@
 
 * Verify the new plugin version
     * On the following page, verify all entries thorougly.
+    * Omit to higlight any version in the "Can be updated from" multi select field (it is pretty unnecessary).
     * Remember that, as soon as you have published the new plugin version, you cannot fully unpublish the new version anymore. You can just hide it.
     * Click the `Add a new version` button
 
