@@ -155,6 +155,15 @@ git checkout master
 git branch MOODLE_311_STABLE
 ```
 
+* Adapt the Github actions badge after cutting the release branch
+```
+git checkout MOODLE_311_STABLE
+sed -i 's/master/MOODLE_311_STABLE/' README.md
+sed -i 's/master/MOODLE_311_STABLE/' README.md
+# The sed command is run twice by purpose. Everytime you run it, it replaces the string 'master' with 'MOODLE_311_STABLE'. This will match twice in the Moodle Plugin CI line. The other possibility would have been to write a slightly more complicated sed command.
+git commit -a -m 'Adapt GHA badge after cutting the release branch'
+```
+
 * Push this release branch to Github as well.
 ```
 git push origin MOODLE_311_STABLE
