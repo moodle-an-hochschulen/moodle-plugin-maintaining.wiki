@@ -155,6 +155,13 @@ git checkout master
 git branch MOODLE_311_STABLE
 ```
 
+* Tag the new release version in the release branch
+```
+git checkout MOODLE_311_STABLE
+git tag v3.11-r1
+```
+The Git tag is used to publish the new release on moodle.org easily in the next step.
+
 * Adapt the Github actions badge after cutting the release branch
 ```
 git checkout MOODLE_311_STABLE
@@ -164,18 +171,11 @@ sed -i 's/master/MOODLE_311_STABLE/' README.md
 git commit -a -m 'Adapt GHA badge after cutting the release branch'
 ```
 
-* Push this release branch to Github as well.
+* Push this release branch and its tag to Github as well.
 ```
 git push origin MOODLE_311_STABLE
-```
-
-* Tag the new release version in the release branch and push the tag to Github
-```
-git checkout MOODLE_311_STABLE
-git tag v3.11-r1
 git push origin MOODLE_311_STABLE --tags
 ```
-The Git tag is used to publish the new release on moodle.org easily in the next step.
 
 # Releasing the new plugin release on moodle.org
 
