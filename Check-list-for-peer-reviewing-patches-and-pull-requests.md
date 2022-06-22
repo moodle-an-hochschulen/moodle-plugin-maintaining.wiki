@@ -12,9 +12,9 @@
 
 * Is the commit message understandable? There is no real need (but highly appreciated) to summarize the whole patch in some paragraphs within the commit message. But it is mandatory that the first like of the commit message is understandable and self-explaining so that everyone gets the idea what the patch is about. Ideally, the commit message also references the Github issue which is solved by the patch.
 
-* Is the patch author correct? Generally, it is highly encouraged that the author of the patch maps to a real human and an existing e-mail address. Commit authors like "root<root@localhost>" are not acceptable.
+* Is the patch author correct? Generally, it is highly encouraged that the author of the patch maps to a real human and an existing e-mail address. Commit authors like "root \<root@localhost\>" are not acceptable.
 
-* Is there a new line in CHANGES.md? Generally, a patch should include a new line in CHANGES.md which contains the commit message as well. This is especially helpful as the CHANGES.d is automatically published on the moodle.org/plugins repository when a new version is released there.
+* Is there a new line in CHANGES.md? Generally, a patch should include a new line in CHANGES.md which contains the commit message as well. This is especially helpful as the CHANGES.md is automatically published on the moodle.org/plugins repository when a new version is released there.
 
 * Is there new information in README.md? Generally, if there were major changes or new functionalities, changes to README.md might be recommended.
 
