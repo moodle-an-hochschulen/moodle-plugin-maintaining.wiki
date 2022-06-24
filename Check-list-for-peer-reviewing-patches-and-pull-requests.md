@@ -6,7 +6,12 @@
 
 * Every community member, regardless if he has push rights to the affected plugin repository or not, is invited to do a peer review of a submitted patch or pull request. To help with this task, we built the following checklist.
 
-# Checklist
+# Aspects to check during peer review
+
+The following sections explain the aspects to be checked during the review process.
+* At the end of this page, you'll find a [checklist](https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wiki/Check-list-for-peer-reviewing-patches-and-pull-requests/_edit#checklist) you should use for your peer review documentation, e.g. in a pull request.
+* **If you are editing the following aspects please revise the checklist to reflect your respective changes**
+
 
 ### Documentation
 
@@ -53,3 +58,56 @@
 * Is the patch really focused on one single purpose? It might ok if a patch changes some minor things in the surroundings of the patched lines if this helps to improve the overall quality of code. However, if a patch contains completely unrelated changes like fixing typos in lines which would not be touched by the patch otherwise, these changes should be split in separate patches.
 
 * Are the any surplus files in the patch? If the commit author added any file by mistake or by purpose which does not relate to the patch's purpose, especially Mac OS `.DS_Store` files or any IDE management files, these files should be dropped before merging the patch.
+
+# Checklist
+
+Use the following markdown template to document your reviews
+
+```
+## Review
+
+Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wiki/Check-list-for-peer-reviewing-patches-and-pull-requests
+
+### Documentation
+
+- [ ] **Commit Message** understandable and issue referenced
+- [ ] **Patch author** correct
+- [ ] **CHANGES.md** appended
+- [ ] **README.md** appended
+- [ ] appropriate **Comment quantity**
+- [ ] successful **Moodle PHPDoc check**
+
+### version.php
+
+- [ ] checked if **$plugin->verion** increment necessary (and increment done if necessary)
+- [ ] **$plugin->release** untouched
+
+### lib.php
+
+- [ ] only **necessary functions**
+
+### Languages
+
+- [ ] only **english strings**
+- [ ] necessary **magic strings** added (e.g. capabilities)
+
+### Automated tests
+
+- [ ] **new functionality covered**
+- [ ] **no failing steps or scenarios**
+
+### Github action
+
+- [ ] **all green**
+
+### Commit history and scope
+
+- [ ] already **single commit**
+- [ ] focus on **single purpose**
+- [] no **surplus files**
+
+## Review result
+
+* ...
+
+```
