@@ -2,7 +2,7 @@
 
 * This step-by-step tutorial was built based on existing best practices. Please follow it as much as possible, but do not hesitate to diverge from the given steps if necessary for your particular plugin upgrade work. However, if you diverge in any way, please check always if this tutorial should be updated based on your scenario.
 
-* The given version numbers and URLs are for upgrading to Moodle 3.11. Please adapt your reading to future Moodle versions on-the-fly.
+* The given version numbers and URLs are for upgrading to Moodle 4.0. Please adapt your reading to future Moodle versions on-the-fly.
 
 # Backlog review
 
@@ -13,7 +13,7 @@
 # Technical upgrade preparation
 
 * Create an issue on Github for the upgrade work
-    * The issue name should be something like 'Upgrade plugin to Moodle 3.11'.
+    * The issue name should be something like 'Upgrade plugin to Moodle 4.0'.
     * This issue will be the place for discussions about the upgrade work
     * It will also be a public signal that the upgrade work is being done by you.
 
@@ -22,15 +22,15 @@
 * Create a working branch for the upgrade work which is branched from the `master` branch.
 ```
 git checkout master
-git branch issue-42-upgrade-to-311
+git branch issue-42-upgrade-to-400
 ```
 
 # Organizational upgrade preparation
 
 * Review the official release notes and check if there is anything which you have to consider within your upgrade work. Look particularly at:
-    * The [official release notes page](https://docs.moodle.org/dev/Moodle_3.11_release_notes) and there at the section 'for developers'
-    * The [official upgrading instructions page](https://docs.moodle.org/311/en/Upgrading)
-    * Ideally, you are also aware of the [general important changes in this Moodle major release](https://docs.moodle.org/311/en/New_features)
+    * The [official release notes page](https://moodledev.io/general/releases/4.0) and there at the section 'for developers'
+    * The [official upgrading instructions page](https://docs.moodle.org/400/en/Upgrading)
+    * Ideally, you are also aware of the [general important changes in this Moodle major release](https://docs.moodle.org/400/en/New_features)
 
 * Review the upgrade.txt files in the Moodle codebase and check if there is anything which you have to consider within your upgrade work.
     * Go to https://github.com/moodle/moodle/find/master
@@ -46,34 +46,29 @@ git branch issue-42-upgrade-to-311
 
 * Checkout your working branch.
 ```
-git checkout issue-42-upgrade-to-311
+git checkout issue-42-upgrade-to-400
 ```
 
 * Modify `.github/workflows/moodle-plugin-ci.yml`
     * Upgrade the Moodle major branch:
       ```
-      -        moodle-branch: ['MOODLE_310_STABLE']
-      +        moodle-branch: ['MOODLE_311_STABLE']
-      ```
-    * Remove PHP 7.2 version:
-      ```
-      -        php: ['7.2', '7.3', '7.4']
-      +        php: ['7.3', '7.4']
+      -        moodle-branch: ['MOODLE_311_STABLE']
+      +        moodle-branch: ['MOODLE_400_STABLE']
       ```
 * Modify `README.md`
     * Upgrade the required version:
       ```
-      -This plugin requires Moodle 3.10+
-      +This plugin requires Moodle 3.11+
+      -This plugin requires Moodle 3.11+
+      +This plugin requires Moodle 4.0+
       ```
 
 * Modify `version.php`
    * Upgrade the required Moodle core version and the supported Moodle core version:
      ```
-     -$plugin->requires = 2020110900;
-     +$plugin->requires = 2021051700;
-     -$plugin->supported = [310, 310];
-     +$plugin->supported = [311, 311];
+     -$plugin->requires = 2021051700;
+     +$plugin->requires = 2022041900;
+     -$plugin->supported = [311, 311];
+     +$plugin->supported = [400, 400];
      ```
      where the required version number is set to the internal Moodle version number of the new Moodle major version which can be found in the [Moodle releases list](https://docs.moodle.org/dev/Releases). Do not change the `$plugin->version` number and `$plugin->release` string yet.
 
@@ -85,14 +80,14 @@ git checkout issue-42-upgrade-to-311
  
       +### Unreleased
       +
-      +* 2021-06-01 - Prepare compatibility for Moodle 3.11.
+      +* 2022-07-12 - Prepare compatibility for Moodle 4.0.
       +
-       ### v3.10-r2
+       ### v3.11-r1
       ```
 
 * Commit these changes.
 ```
-git commit -a -m 'Prepare compatibility for Moodle 3.11.'
+git commit -a -m 'Prepare compatibility for Moodle 4.0.'
 ```
 
 * Handle all necessary tasks which have been identified in the previous section to be handled _during_ the major upgrade.
@@ -102,10 +97,10 @@ git commit -a -m 'Prepare compatibility for Moodle 3.11.'
 * Modify `version.php`
    * Upgrade the plugin version number and the release string:
      ```
-     -$plugin->version = 2020110900;
-     +$plugin->version = 2021051700;
-     -$plugin->release = v3.10-r1;
-     +$plugin->release = v3.11-r1;
+     -$plugin->version = 2021051700;
+     +$plugin->version = 2022071200;
+     -$plugin->release = v3.11-r1;
+     +$plugin->release = v4.0-r1;
      ```
      where the version number is set to the same number as `$plugin->requires`. Please note that following minor plugin updates will then just increment the last two digits of the version number [just like Moodle core does](https://docs.moodle.org/dev/Moodle_versions#How_to_increment_version_numbers_in_core).
 
@@ -113,17 +108,17 @@ git commit -a -m 'Prepare compatibility for Moodle 3.11.'
     * Update the heading for the release:
       ```
       -### Unreleased
-      +### v3.11-r1
+      +### v4.0-r1
       ```
 
 * Commit these changes
 ```
-git commit -a -m 'Release v3.11-r1'
+git commit -a -m 'Release v4.0-r1'
 ```
 
 * Push your working branch to Github
 ```
-git push origin issue-42-upgrade-to-311
+git push origin issue-42-upgrade-to-400
 ```
 
 * Wait for the Github Actions run to finish. 
@@ -139,42 +134,42 @@ git push origin issue-42-upgrade-to-311
 * Merge your working branch into the `master` branch and push the `master` branch to Github.
 ```
 git checkout master
-git merge issue-42-upgrade-to-311
+git merge issue-42-upgrade-to-400
 git push origin master
 ```
 
 * Delete your working branch locally and especially from Github
 ```
-git branch -d issue-42-upgrade-to-311
-git push origin --delete issue-42-upgrade-to-311
+git branch -d issue-42-upgrade-to-400
+git push origin --delete issue-42-upgrade-to-400
 ```
 
 * Create a release branch which is based on the `master`branch.
 ```
 git checkout master
-git branch MOODLE_311_STABLE
+git branch MOODLE_400_STABLE
 ```
 
 * Tag the new release version in the release branch
 ```
-git checkout MOODLE_311_STABLE
-git tag v3.11-r1
+git checkout MOODLE_400_STABLE
+git tag v4.0-r1
 ```
 The Git tag is used to publish the new release on moodle.org easily in the next step.
 
 * Adapt the Github actions badge after cutting the release branch
 ```
-git checkout MOODLE_311_STABLE
-sed -i 's/master/MOODLE_311_STABLE/' README.md
-sed -i 's/master/MOODLE_311_STABLE/' README.md
-# The sed command is run twice by purpose. Everytime you run it, it replaces the string 'master' with 'MOODLE_311_STABLE'. This will match twice in the Moodle Plugin CI line. The other possibility would have been to write a slightly more complicated sed command.
+git checkout MOODLE_400_STABLE
+sed -i 's/master/MOODLE_400_STABLE/' README.md
+sed -i 's/master/MOODLE_400_STABLE/' README.md
+# The sed command is run twice by purpose. Everytime you run it, it replaces the string 'master' with 'MOODLE_400_STABLE'. This will match twice in the Moodle Plugin CI line. The other possibility would have been to write a slightly more complicated sed command.
 git commit -a -m 'Adapt GHA badge after cutting the release branch'
 ```
 
 * Push this release branch and its tag to Github as well.
 ```
-git push origin MOODLE_311_STABLE
-git push origin MOODLE_311_STABLE --tags
+git push origin MOODLE_400_STABLE
+git push origin MOODLE_400_STABLE --tags
 ```
 
 # Releasing the new plugin release on moodle.org
