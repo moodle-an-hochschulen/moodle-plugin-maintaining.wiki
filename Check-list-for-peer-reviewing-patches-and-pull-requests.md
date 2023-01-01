@@ -21,7 +21,7 @@ The following sections explain the aspects to be checked during the review proce
 
 * Is there a new line in CHANGES.md? Generally, a patch should include a new line in CHANGES.md which contains the commit message as well. This is especially helpful as the CHANGES.md file's content is automatically published on the [moodle.org/plugins repository](https://moodle.org/plugins) when a new version is released there.
 
-* Is there new information in README.md? Generally, if there were major changes or new functionalities, changes to README.md might be recommended or necessary.
+* Is there new information in README.md? Generally, if there were major changes or new functionalities, changes to README.md might be recommended or necessary. This mainly means that the "Usage & Settings" section should be changed. But it also means, if the plugin contains a 'Contributors' section in README.md, that the contribution is honored in the Contributors section.
 
 * Does the code contain enough comments? There is no mandatory code-to-comment ratio for our plugins, but generally the purpose of the plugin code should be understandable by reading just the comment lines and skimming over the PHP / Javascript lines.
 
