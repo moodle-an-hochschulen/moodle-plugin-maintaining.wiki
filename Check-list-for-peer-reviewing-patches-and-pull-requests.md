@@ -104,7 +104,7 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 
 - [ ] already **single commit**
 - [ ] focus on **single purpose**
-- [] no **surplus files**
+- [ ] no **surplus files**
 
 ## Review result
 
