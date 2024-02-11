@@ -59,6 +59,12 @@ The following sections explain the aspects to be checked during the review proce
 
 * Are the any surplus files in the patch? If the commit author added any file by mistake or by purpose which does not relate to the patch's purpose, especially Mac OS `.DS_Store` files or any IDE management files, these files should be dropped before merging the patch.
 
+### Additional aspects for Boost Union
+
+If you are reviewing a pull request for the Boost Union theme, additional aspects have to be checked:
+
+* Are there any usages of `$theme->settings->foo` in the patch? To avoid breaking Boost Union Child, settings must always be fetched with `get_config('theme_boost_union', 'foo')`. Otherwise, Moodle Core would search the setting in the currently active (grandchild) theme which might not re-implement this setting.
+
 # Checklist
 
 Use the following markdown template to document your reviews
@@ -105,6 +111,10 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 - [ ] already **single commit**
 - [ ] focus on **single purpose**
 - [ ] no **surplus files**
+
+### Additional aspects for Boost Union
+
+- [ ] No usage of $theme->settings
 
 ## Review result
 
