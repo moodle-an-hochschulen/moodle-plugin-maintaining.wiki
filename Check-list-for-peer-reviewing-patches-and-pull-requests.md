@@ -64,6 +64,7 @@ The following sections explain the aspects to be checked during the review proce
 If you are reviewing a pull request for the Boost Union theme, additional aspects have to be checked:
 
 * Are there any usages of `$theme->settings->foo` in the patch? To avoid breaking Boost Union Child, settings must always be fetched with `get_config('theme_boost_union', 'foo')`. Otherwise, Moodle Core would search the setting in the currently active (grandchild) theme which might not re-implement this setting.
+* Is there any setting-dependent renderer / output code which is called on main pages, for example in layout files or in overwritten core renderers? If yes, this code must be built in a way that it would not break or trigger PHP `Undefined variable` warnings within the plugin update process, i.e. when the code is placed on disk already but the setting is not created in the DB yet. This can be often achieved by using `isset()`.
 
 # Checklist
 
@@ -115,6 +116,7 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 ### Additional aspects for Boost Union
 
 - [ ] No usage of $theme->settings
+- [ ] Save usage of plugin settings in renderer / output code
 
 ## Review result
 
