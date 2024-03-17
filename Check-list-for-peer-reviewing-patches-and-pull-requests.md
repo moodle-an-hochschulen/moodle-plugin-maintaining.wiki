@@ -47,6 +47,10 @@ The following sections explain the aspects to be checked during the review proce
 
 * Many of our plugins have a good coverage with Behat tests, some are covered with PHPUnit tests as well. As a general rule, patches must not break existing tests which were running successfully before. Additionally, patches which introduce new functionality should contain new automated tests which cover the new functionality as well.
 
+### Duplicated code
+
+* Has any code been duplicated from Moodle core into the plugin and been modified? If yes, then the source of the duplicated code should be mentioned with a comment like this: `This code is copied and modified from original_function() in path/to/original/file.php`. This way, it is made clear that the maintianer should check the code for upstream changes every now and then.
+
 ### Github action
 
 * Is the Github action run all green? With every patch and every pull request, a Github action run is triggered which checks especially the plugin code against the Moodle coding styles and runs all automated tests. If this Github action run is not all green, the patch must not be merged and the issues have to be fixed first.
@@ -64,7 +68,14 @@ The following sections explain the aspects to be checked during the review proce
 If you are reviewing a pull request for the Boost Union theme, additional aspects have to be checked:
 
 * Are there any usages of `$theme->settings->foo` in the patch? To avoid breaking Boost Union Child, settings must always be fetched with `get_config('theme_boost_union', 'foo')`. Otherwise, Moodle Core would search the setting in the currently active (grandchild) theme which might not re-implement this setting.
+
 * Is there any setting-dependent renderer / output code which is called on main pages, for example in layout files or in overwritten core renderers? If yes, this code must be built in a way that it would not break or trigger PHP `Undefined variable` warnings within the plugin update process, i.e. when the code is placed on disk already but the setting is not created in the DB yet. This can be often achieved by using `isset()`.
+
+* Are there any mustache templates copied and modified? If yes, then the modifications should be marked in the head of the mustache template like this:
+```
+This template is a modified version of theme_boost/original
+Modifications compared to the original template:
+```
 
 # Checklist
 
@@ -103,6 +114,10 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 - [ ] **new functionality covered**
 - [ ] **no failing steps or scenarios**
 
+### Duplicated code
+
+- [ ] **duplicated code is marked properly**
+
 ### Github action
 
 - [ ] **all green**
@@ -117,6 +132,7 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 
 - [ ] No usage of $theme->settings
 - [ ] Save usage of plugin settings in renderer / output code
+- [ ] Modified mustache templates properly marked
 
 ## Review result
 
