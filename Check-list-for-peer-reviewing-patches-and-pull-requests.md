@@ -97,7 +97,7 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 
 ### version.php
 
-- [ ] checked if **$plugin->verion** increment necessary (and increment done if necessary)
+- [ ] checked if **$plugin->version** increment necessary (and increment done if necessary)
 - [ ] **$plugin->release** untouched
 
 ### lib.php
