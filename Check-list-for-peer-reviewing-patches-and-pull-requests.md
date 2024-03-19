@@ -88,7 +88,7 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 
 ### Documentation
 
-- [ ] **Commit Message** understandable and issue referenced
+- [ ] **Commit Message** understandable and issue referenced (via resolves keyword)
 - [ ] **Patch author** correct
 - [ ] **CHANGES.md** appended
 - [ ] **README.md** appended
