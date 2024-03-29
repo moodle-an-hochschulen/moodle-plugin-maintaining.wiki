@@ -21,7 +21,9 @@ The following sections explain the aspects to be checked during the review proce
 
 * Is there a new line in CHANGES.md? Generally, a patch should include a new line in CHANGES.md which contains the commit message as well. This is especially helpful as the CHANGES.md file's content is automatically published on the [moodle.org/plugins repository](https://moodle.org/plugins) when a new version is released there.
 
-* Is there new information in README.md? Generally, if there were major changes or new functionalities, changes to README.md might be recommended or necessary. This mainly means that the "Usage & Settings" section should be changed. But it also means, if the plugin contains a 'Contributors' section in README.md, that the contribution is honored in the Contributors section.
+* Is there new information in README.md? Generally, if there were major changes or new functionalities, changes to README.md might be recommended or necessary. This mainly means that the "Usage & Settings" section should be changed or amended. If new settings were introduced, the setting description should match more or less the text in README.md. 
+
+* If the README.md contains a 'Contributors' section in README.md, that the contribution is honored in the Contributors section.
 
 * Does the code contain enough comments? There is no mandatory code-to-comment ratio for our plugins, but generally the purpose of the plugin code should be understandable by reading just the comment lines and skimming over the PHP / Javascript lines.
 
@@ -47,6 +49,14 @@ The following sections explain the aspects to be checked during the review proce
 
 * Many of our plugins have a good coverage with Behat tests, some are covered with PHPUnit tests as well. As a general rule, patches must not break existing tests which were running successfully before. Additionally, patches which introduce new functionality should contain new automated tests which cover the new functionality as well.
 
+### Mustache templates
+
+* Some of our plugins ship with Mustache templates. Mustache templates have to contain a properly formatted example context (as JSON data structure) so that the template can be looked at in the Moodle template library.
+
+### CSS and styles.css
+
+* If the plugin ships with CSS styles or adds CSS classes to HTML elements, Bootstrap classes and styles should be used, if possible. We should always strive to use the basics which Bootstrap provides and not to re-invent the wheel.
+
 ### Duplicated code
 
 * Has any code been duplicated from Moodle core into the plugin and been modified? If yes, then the source of the duplicated code should be mentioned with a comment like this: `This code is copied and modified from original_function() in path/to/original/file.php`. This way, it is made clear that the maintianer should check the code for upstream changes every now and then.
@@ -71,11 +81,15 @@ If you are reviewing a pull request for the Boost Union theme, additional aspect
 
 * Is there any setting-dependent renderer / output code which is called on main pages, for example in layout files or in overwritten core renderers? If yes, this code must be built in a way that it would not break or trigger PHP `Undefined variable` warnings within the plugin update process, i.e. when the code is placed on disk already but the setting is not created in the DB yet. This can be often achieved by using `isset()`.
 
+* Are there any binary (yes / no) admin settings introduced? If yes, then these have to be realized as `admin_setting_configselect` setting with the `THEME_BOOST_UNION_SETTING_SELECT_NO` / `THEME_BOOST_UNION_SETTING_SELECT_YES` constants and _not_ as checkbox setting.
+
 * Are there any mustache templates copied and modified? If yes, then the modifications should be marked in the head of the mustache template like this:
 ```
 This template is a modified version of theme_boost/original
 Modifications compared to the original template:
 ```
+In addition to that, a .upstream copy of the mustache template has to be in place.
+
 
 # Checklist
 
@@ -92,47 +106,57 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 - [ ] **Patch author** correct
 - [ ] **CHANGES.md** appended
 - [ ] **README.md** appended
-- [ ] appropriate **Comment quantity**
-- [ ] successful **Moodle PHPDoc check**
+- [ ] **Credits** appended
+- [ ] Appropriate **Comment quantity**
+- [ ] Successful **Moodle PHPDoc check**
 
 ### version.php
 
-- [ ] checked if **$plugin->version** increment necessary (and increment done if necessary)
+- [ ] Checked if **$plugin->version** increment necessary (and increment done if necessary)
 - [ ] **$plugin->release** untouched
 
 ### lib.php
 
-- [ ] only **necessary functions**
+- [ ] Only **necessary functions**
 
 ### Languages
 
-- [ ] only **english strings**
-- [ ] necessary **magic strings** added (e.g. capabilities)
+- [ ] Only **english strings**
+- [ ] Necessary **magic strings** added (e.g. capabilities)
 
 ### Automated tests
 
-- [ ] **new functionality covered**
-- [ ] **no failing steps or scenarios**
+- [ ] **New functionality covered**
+- [ ] **No failing steps or scenarios**
+
+### Mustache templates
+
+- [ ] **Examle context exists**
+
+### CSS and styles.css
+
+- [ ] **Bootstrap styles** used if possible
 
 ### Duplicated code
 
-- [ ] **duplicated code is marked properly**
+- [ ] **Duplicated code is marked properly**
 
 ### Github action
 
-- [ ] **all green**
+- [ ] **All green**
 
 ### Commit history and scope
 
-- [ ] already **single commit**
-- [ ] focus on **single purpose**
-- [ ] no **surplus files**
+- [ ] Already **single commit**
+- [ ] Focus on **single purpose**
+- [ ] No **surplus files**
 
 ### Additional aspects for Boost Union
 
 - [ ] No usage of $theme->settings
-- [ ] Save usage of plugin settings in renderer / output code
-- [ ] Modified mustache templates properly marked
+- [ ] Usage of isset() checks when processing plugin settings in renderer / output code
+- [ ] Usage of admin_setting_configselect instead of admin_setting_configcheckbox
+- [ ] Modified mustache templates properly marked and .upstream template in place
 
 ## Review result
 
