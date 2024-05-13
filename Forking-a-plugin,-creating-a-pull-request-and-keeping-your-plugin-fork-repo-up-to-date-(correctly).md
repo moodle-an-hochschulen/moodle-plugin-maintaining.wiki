@@ -97,8 +97,7 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/pulls
 
 * After you have created the pull request, wait for the automated checks (with Github actions) to complete. You will see the result in the pull request. If the checks are green, everything is fine. If the checks are red, go ahead and try to fix them directly by pushing refined patches to your branch. In the end, it's your job to make sure that the checks are green.
 
-* If all checks pass (or if you are unable to resolve the failing steps without any help of the review team), mark the PR as 'ready for review', in the request itself.
-<img src="https://docs.github.com/assets/cb-62677/mw-1440/images/help/pull_requests/ready-for-review-button.webp" width="360px">
+* If all checks pass (or if you are unable to resolve the failing steps without any help of the review team), mark the PR as 'ready for review', in the request itself, by using the "Ready for review" titled button .<br/><img src="https://docs.github.com/assets/cb-62677/mw-1440/images/help/pull_requests/ready-for-review-button.webp" width="360px">
 
 
 ## Keeping pull requests up to date
