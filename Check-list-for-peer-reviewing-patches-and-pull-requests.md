@@ -59,7 +59,7 @@ The following sections explain the aspects to be checked during the review proce
 
 ### Duplicated code
 
-* Has any code been duplicated from Moodle core into the plugin and been modified? If yes, then the source of the duplicated code should be mentioned with a comment like this: `This code is copied and modified from original_function() in path/to/original/file.php`. This way, it is made clear that the maintianer should check the code for upstream changes every now and then.
+* Has any code been duplicated from Moodle core into the plugin and been modified? If yes, then the source of the duplicated code should be mentioned with a comment like this: `This code is copied and modified from original_function() in path/to/original/file.php`. This way, it is made clear that the maintainer should check the code for upstream changes every now and then.
 
 ### Github action
 
@@ -131,7 +131,7 @@ Following https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wik
 
 ### Mustache templates
 
-- [ ] **Examle context exists**
+- [ ] **Example context exists**
 
 ### CSS and styles.css
 
