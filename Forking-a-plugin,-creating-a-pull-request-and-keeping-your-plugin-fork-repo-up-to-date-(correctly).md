@@ -31,7 +31,7 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/fork
 `git remote add upstream git@github.com:moodle-an-hochschulen/moodle-theme_boost_union.git`
 
 
-## These steps are necessary every time you want to update (the master branch of) your fork to the upstream version:
+## These steps are necessary every time you want to update (the main branch of) your fork to the upstream version:
 
 * Go to the repo on your computer:\
 `cd ~/Desktop/moodle-theme_boost_union`
@@ -40,13 +40,13 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/fork
 `git fetch upstream`
 
 * Checkout the master branch locally:\
-`git checkout master`
+`git checkout main`
 
 * Reset your local master branch to the upstream master branch:\
-`git reset --hard upstream/master`
+`git reset --hard upstream/main`
 
 * Push the version back to your fork, overwriting any changes in your master branch:\
-`git push origin master --force`
+`git push origin main --force`
 
 
 # Contributing a pull request
@@ -66,8 +66,8 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/fork
 * Go to the repo on your computer:\
 `cd ~/Desktop/moodle-theme_boost_union/`
 
-* Checkout the master branch:\
-`git checkout master`
+* Checkout the main branch:\
+`git checkout main`
 
 * Create a branch which is ideally labeled with the issue number:\
 `git checkout -b issue-42`
@@ -117,8 +117,8 @@ This is how rebasing your branch is done properly:
 * Checkout your feature branch locally
 `git checkout issue-42`
 
-* Rebase your local feature branch to the upstream master branch
-`git rebase upstream/master`
+* Rebase your local feature branch to the upstream main branch
+`git rebase upstream/main`
 
 * If there are any conflicts during the rebase, fix them in the affected files, then run\
 `git add affected-file`\
