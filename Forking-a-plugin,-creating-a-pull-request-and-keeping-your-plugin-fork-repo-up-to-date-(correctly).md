@@ -39,13 +39,13 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/fork
 * Fetch the status from upstream:\
 `git fetch upstream`
 
-* Checkout the master branch locally:\
+* Checkout the main branch locally:\
 `git checkout main`
 
-* Reset your local master branch to the upstream master branch:\
+* Reset your local main branch to the upstream main branch:\
 `git reset --hard upstream/main`
 
-* Push the version back to your fork, overwriting any changes in your master branch:\
+* Push the version back to your fork, overwriting any changes in your main branch:\
 `git push origin main --force`
 
 
@@ -57,7 +57,7 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/fork
 * Every issue / task should be provided in a dedicated branch which will then be contributed as a dedicated pull request in Github. Only if you are dealing with multiple issues / tasks at once which target the same code or files, you can combine several commits in the same branch and pull request.
 * The reviewers are not working fulltime on the plugins and reviewing pull requests get more complicated the bigger the pull requests are. Against this background, please strive to keep the individual pull requests as concise as possible. 
 * When building patches, please respect the existing code structures. Do not change existing code structures if this is not needed for your patch. If you spot anything in the existing codebase during your work which should be changed, please create a follow-up issue on Github instead.
-* All patches have to target the upstream master branch. This is the development version of the plugin. After your PR is merged, the plugin maintainers will make sure that the patch is backported to the MOODLE_4**_STABLE branches.
+* All patches have to target the upstream main branch. This is the development version of the plugin. After your PR is merged, the plugin maintainers will make sure that the patch is backported to the MOODLE_4**_STABLE branches.
 * The reviewers have a checklist which can be found on https://github.com/moodle-an-hochschulen/moodle-plugin-maintaining/wiki/Check-list-for-peer-reviewing-patches-and-pull-requests. Please get familiar with this checklist. The reviewer will appreciate if you adhere these rules yourself in your patches.
 
 
@@ -87,7 +87,7 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union
 * Create a pull request for this branch (by clicking the 'Pull request' button in the navigation bar or by going to this URL directly):\
 https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/pulls
 
-* Make sure that our master branch is selected as the pull request's `base` and your feature branch is selected as `compare` branch.
+* Make sure that our main branch is selected as the pull request's `base` and your feature branch is selected as `compare` branch.
 
 * Provide any further information that is relevant for peer review and not yet mentioned in the linked issue as a comment in the pull request
 
@@ -102,9 +102,9 @@ https://github.com/moodle-an-hochschulen/moodle-theme_boost_union/pulls
 
 ## Keeping pull requests up to date
 
-It might take some time until a reviewer can review and merge your pull request. During this time, other pull requests and patches may be merged into the upstream master branch.
+It might take some time until a reviewer can review and merge your pull request. During this time, other pull requests and patches may be merged into the upstream main branch.
 
-In these cases, you should rebase your branch to the latest upstream master. To rebase your branch, do NOT use any "update this fork" features in Github or similar tempting easy-to-use rebasing approaches as they will end up in a improper commit history.
+In these cases, you should rebase your branch to the latest upstream main. To rebase your branch, do NOT use any "update this fork" features in Github or similar tempting easy-to-use rebasing approaches as they will end up in a improper commit history.
 
 This is how rebasing your branch is done properly:
 
